@@ -25,32 +25,6 @@ const int mod=1e9+7;
 //We seek the perfect algorithm, but life's best answers just don't compile.
 //By Xaulin_Du_Grau. ;-;
 
-struct pt{
-    long long x, y;
-    pt(long long x_ = 0, long long y_ = 0) : x(x_), y(y_) {}
-    pt operator -(pt fds) const{
-        return pt(x-fds.x, y-fds.y);
-    }
-    pt operator +(pt fds) const{
-        return pt(x+fds.x, y+fds.y);
-    }
-    long long operator ^(pt fds) const{//produto vetorial cross
-        return (x*fds.y - y*fds.x);
-    }
-    long long operator *(pt fds) const{//produto escalar(projeçao)
-        return (x*fds.x + y*fds.y);
-    }
-};
-
-istream &operator >>(istream &in, pt &p){
-    in>>p.x>>p.y;
-    return in;
-}
-ostream &operator <<(ostream &out, pt &p){
-    out<<p.x<<' '<<p.y;
-    return out;
-}
-
 signed main(){
     amem;
     int n, m;
@@ -61,21 +35,6 @@ signed main(){
     vector<int> b(m);
     for(int &i: b) cin>>i;
     vector<int> dp(m, -1), pai(m, -1);
-    // auto fufu = [&] (this auto &&fufu, int i, int j)->int{
-    //     if(i==n or j==m) return 0;
-    //     if(dp[i][j]!=-1){
-    //         return dp[i][j];
-    //     }
-    //     int ans=0;
-    //     if(a[i]==b[j]){
-    //         ans=fufu(i+1, j+1)+1;
-    //     }
-    //     ans=max(ans, fufu(i+1, j));
-    //     ans=max(ans, fufu(i, j+1));
-    //     dp[i][j]=ans;
-    //     return dp[i][j];
-    // };
-    //tem que ser crescente aiiiiiiii
     for(int i=0 ; i<n ; i++){
         int cont=0, ult=-1;
         for(int j=0 ; j<m ; j++){
